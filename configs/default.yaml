@@ -1,0 +1,46 @@
+seed: 42
+device: cuda
+
+data:
+  sequence_length: 120
+  batch_size: 16
+  num_workers: 0
+  joints: 22
+  input_dim: 3
+  score_range: [0.0, 1.0]
+  num_quality_bins: 5
+  violation_classes:
+    - generic_incorrect
+  augment:
+    jitter_std: 0.005
+    temporal_crop_ratio: 0.9
+
+model:
+  hidden_dim: 128
+  num_layers: 4
+  dropout: 0.2
+  prompt_tokens: 6
+  kinematic_prompt_dim: 8
+  prompt_heads: 4
+  num_actions: 10
+  num_subgrades: 21
+  use_variational_bottleneck: true
+
+optim:
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs: 18
+  grad_clip: 1.0
+
+loss:
+  use_uncertainty_weighting: true
+  rank_margin: 0.1
+  kl_weight: 0.001
+  coarse_weight: 1.0
+  subgrade_weight: 0.5
+  fine_weight: 1.0
+  coarse_fine_consistency_weight: 0.2
+  violation_weight: 0.6
+
+eval:
+  save_best_by: spearman

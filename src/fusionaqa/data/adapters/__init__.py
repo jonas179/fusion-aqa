@@ -1,0 +1,2 @@
+"""Dataset-specific manifest adapters."""
+

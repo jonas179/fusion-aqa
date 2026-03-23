@@ -1,0 +1,66 @@
+seed: 42
+device: cuda
+
+data:
+  sequence_length: 120
+  batch_size: 16
+  num_workers: 0
+  remap_action_by_action_uid: true
+  joints: 22
+  input_dim: 3
+  score_range: [0.0, 1.0]
+  num_quality_bins: 5
+  violation_classes:
+    - generic_incorrect
+  augment:
+    jitter_std: 0.005
+    temporal_crop_ratio: 0.9
+
+model:
+  hidden_dim: 128
+  num_layers: 4
+  dropout: 0.2
+  prompt_tokens: 6
+  kinematic_prompt_dim: 8
+  prompt_heads: 4
+  num_actions: 10
+  num_subgrades: 21
+  use_variational_bottleneck: true
+  enable_internal_heads: true
+  phase_bins: 4
+  factor_dim: 8
+  use_dataset_heads: true
+  dataset_head_ids:
+    - uiprmd
+    - kimore
+  dataset_head_out_dim: 1
+  internal_heads_dropout: 0.2
+
+optim:
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs: 12
+  grad_clip: 1.0
+
+loss:
+  use_uncertainty_weighting: true
+  rank_margin: 0.1
+  kl_weight: 0.001
+  coarse_weight: 1.0
+  subgrade_weight: 0.5
+  fine_weight: 1.0
+  coarse_fine_consistency_weight: 0.2
+  violation_weight: 1.0
+  phase_weight: 0.2
+  factor_weight: 0.1
+  dataset_residual_weight: 0.1
+  dataset_weights:
+    uiprmd: 1.0
+    kimore: 1.0
+
+eval:
+  save_best_by: composite
+  composite_weights:
+    spearman: 1.0
+    violation_f1: 0.5
+  min_violation_f1_for_best: 0.2

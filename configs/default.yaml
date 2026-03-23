@@ -5,6 +5,7 @@ data:
   sequence_length: 120
   batch_size: 16
   num_workers: 0
+  remap_action_by_action_uid: true
   joints: 22
   input_dim: 3
   score_range: [0.0, 1.0]
@@ -25,6 +26,13 @@ model:
   num_actions: 10
   num_subgrades: 21
   use_variational_bottleneck: true
+  enable_internal_heads: false
+  phase_bins: 4
+  factor_dim: 8
+  use_dataset_heads: false
+  dataset_head_ids: []
+  dataset_head_out_dim: 1
+  internal_heads_dropout: 0.2
 
 optim:
   lr: 0.0003
@@ -41,6 +49,9 @@ loss:
   fine_weight: 1.0
   coarse_fine_consistency_weight: 0.2
   violation_weight: 0.6
+  phase_weight: 0.2
+  factor_weight: 0.1
+  dataset_residual_weight: 0.1
 
 eval:
   save_best_by: spearman

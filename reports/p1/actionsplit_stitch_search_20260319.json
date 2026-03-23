@@ -1,0 +1,446 @@
+{
+  "base_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_infogcn_b39_db_supcon_jaccard_tuned_seed46_safe.yaml",
+  "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/p3_clean/fitness_explain_v3_intervals.jsonl",
+  "split": "test",
+  "dataset_filter": "fitness_aqa",
+  "device": "cuda",
+  "num_records": 567,
+  "unknown_action_count": 0,
+  "num_squat_candidates": 7,
+  "num_ohp_candidates": 10,
+  "num_combos": 70,
+  "best": {
+    "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+    "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+    "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+    "squat_thresholds": [
+      0.75,
+      0.05000000074505806
+    ],
+    "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+    "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+    "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+    "ohp_thresholds": [
+      0.45000001788139343,
+      0.5
+    ],
+    "metrics": {
+      "violation_subset_acc": 0.3844797178130511,
+      "violation_micro_f1": 0.6047842126951376,
+      "violation_macro_f1": 0.5290272003388021,
+      "violation_precision": 0.6425702798341962,
+      "violation_recall": 0.8988764019694483,
+      "violation_f1": 0.7494140319754811,
+      "violation_acc": 0.6225749559082893,
+      "num_samples": 567,
+      "num_classes": 4
+    }
+  },
+  "top_k": [
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+      "squat_thresholds": [
+        0.75,
+        0.05000000074505806
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.3844797178130511,
+        "violation_micro_f1": 0.6047842126951376,
+        "violation_macro_f1": 0.5290272003388021,
+        "violation_precision": 0.6425702798341962,
+        "violation_recall": 0.8988764019694483,
+        "violation_f1": 0.7494140319754811,
+        "violation_acc": 0.6225749559082893,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+      "squat_thresholds": [
+        0.75,
+        0.05000000074505806
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b12_nosupcon.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.3880070546737213,
+        "violation_micro_f1": 0.6022939789386224,
+        "violation_macro_f1": 0.5262613737645478,
+        "violation_precision": 0.6441351875862124,
+        "violation_recall": 0.9101123569940665,
+        "violation_f1": 0.754365054213661,
+        "violation_acc": 0.6278659611992945,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b17_sampler_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b17_sampler_nosupcon.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b17_sampler_nosupcon_seed42_20260317_gpu1/best.pt",
+      "squat_thresholds": [
+        0.5,
+        0.4000000059604645
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2821869488536155,
+        "violation_micro_f1": 0.5651059297379807,
+        "violation_macro_f1": 0.5260535126404158,
+        "violation_precision": 0.6411290309654657,
+        "violation_recall": 0.8932584244571392,
+        "violation_f1": 0.7464783849878636,
+        "violation_acc": 0.6190476190476191,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/best.pt",
+      "squat_thresholds": [
+        0.5,
+        0.10000000149011612
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2857142857142857,
+        "violation_micro_f1": 0.568510185051333,
+        "violation_macro_f1": 0.525575786342792,
+        "violation_precision": 0.6427145695754201,
+        "violation_recall": 0.9044943794817574,
+        "violation_f1": 0.7514580889894745,
+        "violation_acc": 0.6243386243386243,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b11_from_ssl_pw02_seed42_20260317_gpu1_escalated/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b11_from_ssl_pw02.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b11_from_ssl_pw02_seed42_20260317_gpu1_escalated/best.pt",
+      "squat_thresholds": [
+        0.45000001788139343,
+        0.550000011920929
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2839506172839506,
+        "violation_micro_f1": 0.5626067492390882,
+        "violation_macro_f1": 0.5233879503764587,
+        "violation_precision": 0.6427145695754201,
+        "violation_recall": 0.9044943794817574,
+        "violation_f1": 0.7514580889894745,
+        "violation_acc": 0.6243386243386243,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b17_sampler_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b17_sampler_nosupcon.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b17_sampler_nosupcon_seed42_20260317_gpu1/best.pt",
+      "squat_thresholds": [
+        0.5,
+        0.4000000059604645
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b12_nosupcon.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2857142857142857,
+        "violation_micro_f1": 0.5629247170135288,
+        "violation_macro_f1": 0.5232876860661614,
+        "violation_precision": 0.6427145695754201,
+        "violation_recall": 0.9044943794817574,
+        "violation_f1": 0.7514580889894745,
+        "violation_acc": 0.6243386243386243,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+      "squat_thresholds": [
+        0.75,
+        0.05000000074505806
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b13_asl_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b13_asl.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b13_asl_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.4000000059604645,
+        0.3500000238418579
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2892416225749559,
+        "violation_micro_f1": 0.5799672480892584,
+        "violation_macro_f1": 0.523006536158694,
+        "violation_precision": 0.62949640174551,
+        "violation_recall": 0.983146064654084,
+        "violation_f1": 0.7675433820120678,
+        "violation_acc": 0.6261022927689595,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/best.pt",
+      "squat_thresholds": [
+        0.5,
+        0.10000000149011612
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b12_nosupcon.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2892416225749559,
+        "violation_micro_f1": 0.5663260775519597,
+        "violation_macro_f1": 0.5228099597685376,
+        "violation_precision": 0.6442687734302989,
+        "violation_recall": 0.9157303345063754,
+        "violation_f1": 0.7563800238266254,
+        "violation_acc": 0.6296296296296297,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b11.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b11_seed42_20260317_gpu1/best.pt",
+      "squat_thresholds": [
+        0.6500000357627869,
+        0.550000011920929
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.32275132275132273,
+        "violation_micro_f1": 0.5703966465681685,
+        "violation_macro_f1": 0.5208020505857598,
+        "violation_precision": 0.6450304246551107,
+        "violation_recall": 0.8932584244571392,
+        "violation_f1": 0.7491161190290083,
+        "violation_acc": 0.6243386243386243,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b18_sampler_asl_la_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b18_sampler_asl_la.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b18_sampler_asl_la_seed42_20260317_gpu1/best.pt",
+      "squat_thresholds": [
+        0.45000001788139343,
+        0.45000001788139343
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.30864197530864196,
+        "violation_micro_f1": 0.5696644423078837,
+        "violation_macro_f1": 0.5206344573570795,
+        "violation_precision": 0.6425702798341962,
+        "violation_recall": 0.8988764019694483,
+        "violation_f1": 0.7494140319754811,
+        "violation_acc": 0.6225749559082893,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b11_from_ssl_pw02_seed42_20260317_gpu1_escalated/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b11_from_ssl_pw02.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b11_from_ssl_pw02_seed42_20260317_gpu1_escalated/best.pt",
+      "squat_thresholds": [
+        0.45000001788139343,
+        0.550000011920929
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b12_nosupcon.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b12_nosupcon_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.5
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.2874779541446208,
+        "violation_micro_f1": 0.5604108563623762,
+        "violation_macro_f1": 0.5206221238022044,
+        "violation_precision": 0.6442687734302989,
+        "violation_recall": 0.9157303345063754,
+        "violation_f1": 0.7563800238266254,
+        "violation_acc": 0.6296296296296297,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b17_sampler_nosupcon_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b17_sampler_nosupcon.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b17_sampler_nosupcon_seed42_20260317_gpu1/best.pt",
+      "squat_thresholds": [
+        0.5,
+        0.4000000059604645
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b13_asl_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b13_asl.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b13_asl_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.4000000059604645,
+        0.3500000238418579
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.18694885361552027,
+        "violation_micro_f1": 0.5482451958276662,
+        "violation_macro_f1": 0.5200328484603075,
+        "violation_precision": 0.6281588436314822,
+        "violation_recall": 0.9775280871417751,
+        "violation_f1": 0.7648346868255592,
+        "violation_acc": 0.6225749559082893,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+      "squat_thresholds": [
+        0.75,
+        0.05000000074505806
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_r3h1_expv2.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+      "ohp_thresholds": [
+        0.25,
+        0.20000000298023224
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.25220458553791886,
+        "violation_micro_f1": 0.57296423967649,
+        "violation_macro_f1": 0.5197700919594109,
+        "violation_precision": 0.6298932373133572,
+        "violation_recall": 0.9943820196787022,
+        "violation_f1": 0.7712413535632617,
+        "violation_acc": 0.6296296296296297,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/best.pt",
+      "squat_thresholds": [
+        0.5,
+        0.10000000149011612
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b13_asl_seed42_20260317_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b13_asl.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b13_asl_seed42_20260317_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.4000000059604645,
+        0.3500000238418579
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.19047619047619047,
+        "violation_micro_f1": 0.5511691724315768,
+        "violation_macro_f1": 0.5195551221626837,
+        "violation_precision": 0.6296958843833705,
+        "violation_recall": 0.9887640421663931,
+        "violation_f1": 0.7693984300328417,
+        "violation_acc": 0.6278659611992945,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    },
+    {
+      "squat_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/threshold_tune_val2test_last.json",
+      "squat_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+      "squat_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+      "squat_thresholds": [
+        0.75,
+        0.05000000074505806
+      ],
+      "ohp_threshold_json": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_r3h2_expv2lite_seed42_20260318_gpu1/threshold_tune_val2test.json",
+      "ohp_config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_r3h2_expv2lite.yaml",
+      "ohp_checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_r3h2_expv2lite_seed42_20260318_gpu1/best.pt",
+      "ohp_thresholds": [
+        0.45000001788139343,
+        0.45000001788139343
+      ],
+      "metrics": {
+        "violation_subset_acc": 0.3527336860670194,
+        "violation_micro_f1": 0.5837140790980834,
+        "violation_macro_f1": 0.518769192383064,
+        "violation_precision": 0.6443594633951062,
+        "violation_recall": 0.9466292108240753,
+        "violation_f1": 0.7667799486129186,
+        "violation_acc": 0.6384479717813051,
+        "num_samples": 567,
+        "num_classes": 4
+      }
+    }
+  ]
+}

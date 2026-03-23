@@ -1,0 +1,54 @@
+{
+  "policy": "best_per_action_metric_selection",
+  "note": "For transparency only; not a unified single-model protocol.",
+  "squat_best_detect": {
+    "file": "runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/eval_test_per_action_masked_tuned_last.json",
+    "config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_r3h1_expv2.yaml",
+    "checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_r3h1_expv2_seed42_20260318_gpu1/last.pt",
+    "stable_macro": 0.46110746467030206,
+    "detect_macro": 0.5484347193983293,
+    "stable_micro": 0.5034319955599782,
+    "detect_micro": 0.6911192143978444,
+    "stable_subset": 0.2742616033755274,
+    "detect_subset": 0.4092827004219409
+  },
+  "ohp_best_detect": {
+    "file": "runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/eval_test_tuned.json",
+    "config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_b11.yaml",
+    "checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_b11_seed42_20260317_gpu1/best.pt",
+    "stable_macro": 0.48310301699389446,
+    "detect_macro": 0.509619681279275,
+    "stable_micro": 0.5093940796810867,
+    "detect_micro": 0.5199236205081972,
+    "stable_subset": 0.41515151515151516,
+    "detect_subset": 0.36666666666666664
+  },
+  "squat_best_stable": {
+    "file": "runs/p1_actionsplit_squat_b18_sampler_asl_la_seed42_20260317_gpu1/eval_test_tuned.json",
+    "config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_squat_b18_sampler_asl_la.yaml",
+    "checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_squat_b18_sampler_asl_la_seed42_20260317_gpu1/best.pt",
+    "stable_macro": 0.5414005401266403,
+    "detect_macro": 0.5316492334348839,
+    "stable_micro": 0.6275857528897424,
+    "detect_micro": 0.6128496385011691,
+    "stable_subset": 0.2616033755274262,
+    "detect_subset": 0.22784810126582278
+  },
+  "ohp_best_stable": {
+    "file": "runs/p1_actionsplit_ohp_r3h2_expv2lite_seed42_20260318_gpu1/eval_test_per_action_masked_tuned.json",
+    "config": "/mnt/disk1/ljp/fusion-aqa/configs/p1_actionsplit_ohp_r3h2_expv2lite.yaml",
+    "checkpoint": "/mnt/disk1/ljp/fusion-aqa/runs/p1_actionsplit_ohp_r3h2_expv2lite_seed42_20260318_gpu1/best.pt",
+    "stable_macro": 0.49310912347794744,
+    "detect_macro": 0.4891036653677985,
+    "stable_micro": 0.49325578139420745,
+    "detect_micro": 0.4869560602257649,
+    "stable_subset": 0.36666666666666664,
+    "detect_subset": 0.31212121212121213
+  },
+  "implied_global_macro_from_action_detect": 0.5290272003388021,
+  "implied_global_macro_from_action_stable": 0.5172548318022938,
+  "champions": {
+    "single_model_default_macro": 0.549340559619067,
+    "ensemble_a03_default_macro": 0.5591312702824025
+  }
+}

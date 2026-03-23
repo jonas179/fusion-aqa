@@ -74,6 +74,8 @@ python scripts/evaluate.py ^
   --checkpoint "./runs/uiprmd_exp1/best.pt"
 ```
 
+`evaluate.py` now outputs both regression metrics (`mae/rmse/pearson/spearman`) and classification metrics (`quality_acc/quality_macro_f1/violation_f1`).
+
 ### 3.5 Inference + report
 
 ```bash
@@ -82,6 +84,30 @@ python scripts/infer_and_report.py ^
   --checkpoint "./runs/uiprmd_exp1/best.pt" ^
   --sample_path "../数据/UI-PRMD/raw/Movements/Kinect/Positions/m01_s01_positions.txt" ^
   --action_id 0
+```
+
+### 3.6 Build KiMoRe manifests by label source (TS / PO / CF)
+
+```bash
+python scripts/build_manifest_from_datasets.py ^
+  --output "./manifest_v2_all_kimore_ts.jsonl" ^
+  --uiprmd_root "../数据/UI-PRMD" ^
+  --kimore_root "../数据/KiMoRe" ^
+  --manifest_version v2 ^
+  --kimore_score_source ts
+```
+
+- `--kimore_score_source` supports `ts`, `po`, `cf`.
+- To convert KiMoRe CSV paths to trainable NPY paths, run:
+
+```bash
+python scripts/rewrite_manifest_kimore_to_npy.py ^
+  --input_manifest "./manifest_v2_all_kimore_ts.jsonl" ^
+  --output_manifest "./manifest_v2_all_trainable_s2_norm_ts.jsonl" ^
+  --kimore_root "../数据/KiMoRe" ^
+  --converted_root "./data/kimore_npy_22j" ^
+  --kimore_score_max 50 ^
+  --strict
 ```
 
 ## 4. Notes on dataset labels

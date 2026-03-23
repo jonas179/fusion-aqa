@@ -139,6 +139,8 @@ def build_uiprmd_manifest_rows(uiprmd_root: str, num_bins: int = 5) -> List[Dict
                 "meta": {
                     "subject": i.subject,
                     "is_incorrect": i.is_incorrect,
+                    "joint_schema": "uiprmd_kinect_22j_xyz",
+                    "raw_file": Path(i.path).name,
                 },
             }
         )

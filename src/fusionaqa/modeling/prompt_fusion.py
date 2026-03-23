@@ -26,7 +26,18 @@ class PromptFusion(nn.Module):
             nn.GELU(),
             nn.Linear(hidden_dim, prompt_tokens * hidden_dim),
         )
-        self.attn = nn.MultiheadAttention(hidden_dim, num_heads=num_heads, dropout=dropout, batch_first=True)
+        try:
+            self.attn = nn.MultiheadAttention(
+                hidden_dim,
+                num_heads=num_heads,
+                dropout=dropout,
+                batch_first=True,
+            )
+            self.attn_batch_first = True
+        except TypeError:
+            # torch<=1.9 does not support batch_first in MultiheadAttention.
+            self.attn = nn.MultiheadAttention(hidden_dim, num_heads=num_heads, dropout=dropout)
+            self.attn_batch_first = False
         self.norm = nn.LayerNorm(hidden_dim)
         self.ffn = nn.Sequential(
             nn.Linear(hidden_dim, hidden_dim * 2),
@@ -45,7 +56,13 @@ class PromptFusion(nn.Module):
         prompts = self.prompt_bank[action_ids]  # [B, P, D]
         dyn = self.kinematic_proj(kinematic_stats).view(-1, self.prompt_tokens, self.hidden_dim)
         prompts = prompts + dyn
-        attended, _ = self.attn(query=temporal_tokens, key=prompts, value=prompts)
+        if self.attn_batch_first:
+            attended, _ = self.attn(query=temporal_tokens, key=prompts, value=prompts)
+        else:
+            q = temporal_tokens.transpose(0, 1)  # [T, B, D]
+            k = prompts.transpose(0, 1)  # [P, B, D]
+            attended, _ = self.attn(query=q, key=k, value=k)
+            attended = attended.transpose(0, 1)  # [B, T, D]
         h = self.norm(temporal_tokens + attended)
         h2 = self.ffn(h)
         return self.norm(h + h2)

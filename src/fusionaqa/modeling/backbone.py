@@ -86,7 +86,11 @@ class GraphTemporalEncoder(nn.Module):
 
         mu = self.mu(pooled)
         logvar = self.logvar(pooled).clamp(min=-10.0, max=10.0)
-        std = torch.exp(0.5 * logvar)
-        eps = torch.randn_like(std)
-        z = mu + eps * std
+        if self.training:
+            std = torch.exp(0.5 * logvar)
+            eps = torch.randn_like(std)
+            z = mu + eps * std
+        else:
+            # Use deterministic latent in eval/inference for reproducible metrics.
+            z = mu
         return temporal_tokens, z, mu, logvar

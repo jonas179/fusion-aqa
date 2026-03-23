@@ -1,15 +1,26 @@
 import argparse
 import sys
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from fusionaqa.data.adapters.fitness_aqa import build_fitness_aqa_manifest_rows
-from fusionaqa.data.adapters.uiprmd import build_uiprmd_manifest_rows
+from fusionaqa.data.adapters import (
+    AdapterSpec,
+    get_adapter_registry,
+    resolve_enabled_adapters,
+    resolve_root,
+)
+from fusionaqa.data.schema import (
+    MANIFEST_VERSION_V2,
+    build_action_uid,
+    merge_targets_from_row,
+    normalize_split,
+    sanitize_target_mask,
+)
 from fusionaqa.utils.io import save_jsonl
 
 
@@ -25,65 +36,90 @@ def _normalize_output_path(raw_path: str, output_parent: Path, data_root: Path =
         return str(p)
 
 
-def _default_target_mask(targets: Dict[str, Any]) -> Dict[str, float]:
-    score_mask = 1.0 if "score" in targets else 0.0
-    quality_mask = 1.0 if "quality_bin" in targets else score_mask
-    subgrade_mask = 1.0 if "subgrade_bin" in targets else score_mask
-    violations_mask = 1.0 if "violations" in targets else 0.0
-    return {
-        "score": score_mask,
-        "quality_bin": quality_mask,
-        "subgrade_bin": subgrade_mask,
-        "violations": violations_mask,
-        "rank": score_mask,
-    }
+def _as_int(value: Any, default: int = 0) -> int:
+    try:
+        if value is None:
+            return int(default)
+        return int(value)
+    except (TypeError, ValueError):
+        return int(default)
+
+
+def _as_float(value: Any, default: float = 0.0) -> float:
+    try:
+        if value is None:
+            return float(default)
+        return float(value)
+    except (TypeError, ValueError):
+        return float(default)
 
 
 def _to_manifest_v2_row(row: Dict[str, Any]) -> Dict[str, Any]:
     dataset_id = str(row.get("dataset_id", row.get("dataset", "unknown")))
-    action = int(row.get("action", 0))
-    split = row.get("split", "train")
-    if split not in {"train", "val", "test"}:
-        split = "train"
+    action = _as_int(row.get("action"), default=0)
+    split = normalize_split(row.get("split", "train"))
 
-    targets = dict(row.get("targets", {}))
-    if "score" not in targets and "score" in row:
-        targets["score"] = float(row.get("score", 0.0))
-    if "quality_bin" not in targets and "quality_bin" in row:
-        targets["quality_bin"] = int(row.get("quality_bin", 0))
-    if "subgrade_bin" not in targets and "subgrade_bin" in row:
-        targets["subgrade_bin"] = int(row.get("subgrade_bin", 0))
-    if "violations" not in targets and "violations" in row:
-        targets["violations"] = row.get("violations", [])
-
-    target_mask = dict(row.get("target_mask", {}))
-    if not target_mask:
-        target_mask = _default_target_mask(targets)
-    else:
-        merged_mask = _default_target_mask(targets)
-        merged_mask.update({k: float(v) for k, v in target_mask.items()})
-        target_mask = merged_mask
+    targets = merge_targets_from_row(row)
+    target_mask = sanitize_target_mask(row.get("target_mask", {}), targets)
+    meta = row.get("meta", {})
+    if not isinstance(meta, dict):
+        meta = {}
 
     out = {
-        "manifest_version": 2,
+        "manifest_version": MANIFEST_VERSION_V2,
         "sample_id": row["sample_id"],
         "path": row["path"],
         "action": action,
-        "action_uid": str(row.get("action_uid", f"{dataset_id}:{action}")),
+        "action_uid": str(row.get("action_uid", build_action_uid(dataset_id, action))),
         "split": split,
         "dataset": dataset_id,
         "dataset_id": dataset_id,
         "targets": targets,
         "target_mask": target_mask,
-        "meta": dict(row.get("meta", {})),
-        # Keep legacy keys for backward compatibility in external tools.
-        "score": float(targets.get("score", row.get("score", 0.0))),
-        "quality_bin": int(targets.get("quality_bin", row.get("quality_bin", 0))),
+        "meta": meta,
+        # Legacy compatibility fields for external tooling.
+        "score": _as_float(targets.get("score", row.get("score", 0.0)), default=0.0),
+        "quality_bin": _as_int(targets.get("quality_bin", row.get("quality_bin", 0)), default=0),
         "violations": targets.get("violations", row.get("violations", [])),
     }
     if "subgrade_bin" in targets:
-        out["subgrade_bin"] = int(targets["subgrade_bin"])
+        out["subgrade_bin"] = _as_int(targets["subgrade_bin"], default=0)
     return out
+
+
+def _validate_partial_adapter_args(options: Dict[str, Any]) -> None:
+    for spec in get_adapter_registry().values():
+        provided = [arg for arg in spec.required_args if str(options.get(arg, "")).strip()]
+        if not provided:
+            continue
+        if len(provided) == len(spec.required_args):
+            continue
+        missing = [arg for arg in spec.required_args if arg not in provided]
+        raise ValueError(
+            f"Incomplete args for adapter '{spec.name}': provided={provided}, missing={missing}. "
+            f"Please pass all required args together."
+        )
+
+
+def _run_adapter(
+    spec: AdapterSpec,
+    options: Dict[str, Any],
+    output_parent: Path,
+    manifest_version: str,
+) -> List[Dict[str, Any]]:
+    data_root = resolve_root(spec, options)
+    adapter_rows = spec.build_rows(options)
+    rows: List[Dict[str, Any]] = []
+
+    for row in adapter_rows:
+        row["dataset"] = str(row.get("dataset", spec.name))
+        row["dataset_id"] = str(row.get("dataset_id", row["dataset"]))
+        row["path"] = _normalize_output_path(row["path"], output_parent=output_parent, data_root=data_root)
+        if manifest_version == "v2":
+            row = _to_manifest_v2_row(row)
+        rows.append(row)
+    print(f"Loaded {spec.name} rows: {len(adapter_rows)}")
+    return rows
 
 
 def main() -> None:
@@ -92,47 +128,50 @@ def main() -> None:
     parser.add_argument("--uiprmd_root", default="", type=str)
     parser.add_argument("--fitness_root", default="", type=str)
     parser.add_argument("--fitness_pose_root", default="", type=str)
+    parser.add_argument("--kimore_root", default="", type=str)
+    parser.add_argument(
+        "--kimore_score_source",
+        default="ts",
+        choices=["ts", "po", "cf"],
+        type=str,
+        help="Primary KiMoRe score source mapped to targets.score.",
+    )
+    parser.add_argument(
+        "--kimore_score_max",
+        default=0.0,
+        type=float,
+        help="If >0, use this max value for KiMoRe quality_bin binning (source-specific by default).",
+    )
     parser.add_argument("--num_bins", default=5, type=int)
     parser.add_argument("--manifest_version", default="v2", choices=["v1", "v2"], type=str)
     args = parser.parse_args()
 
-    rows = []
+    options = vars(args)
+    _validate_partial_adapter_args(options)
+
+    selected = resolve_enabled_adapters(options)
+    if not selected:
+        registry = get_adapter_registry()
+        help_lines = [f"  - {name}: requires {spec.required_args}" for name, spec in registry.items()]
+        raise RuntimeError(
+            "No adapter enabled. Provide one complete adapter arg group.\n"
+            + "\n".join(help_lines)
+        )
+
     output_parent = Path(args.output).resolve().parent
-
-    adapters: List[Dict[str, Any]] = []
-    if args.uiprmd_root:
-        adapters.append(
-            {
-                "name": "uiprmd",
-                "root": Path(args.uiprmd_root).resolve(),
-                "build_fn": lambda: build_uiprmd_manifest_rows(args.uiprmd_root, num_bins=args.num_bins),
-            }
+    rows: List[Dict[str, Any]] = []
+    for spec in selected:
+        rows.extend(
+            _run_adapter(
+                spec=spec,
+                options=options,
+                output_parent=output_parent,
+                manifest_version=args.manifest_version,
+            )
         )
-    if args.fitness_root and args.fitness_pose_root:
-        adapters.append(
-            {
-                "name": "fitness_aqa",
-                "root": Path(args.fitness_pose_root).resolve(),
-                "build_fn": lambda: build_fitness_aqa_manifest_rows(args.fitness_root, args.fitness_pose_root),
-            }
-        )
-
-    for adapter in adapters:
-        name = adapter["name"]
-        root = adapter["root"]
-        build_fn: Callable[[], List[Dict[str, Any]]] = adapter["build_fn"]
-        adapter_rows = build_fn()
-        for row in adapter_rows:
-            row["dataset"] = str(row.get("dataset", name))
-            row["dataset_id"] = str(row.get("dataset_id", row["dataset"]))
-            row["path"] = _normalize_output_path(row["path"], output_parent=output_parent, data_root=root)
-            if args.manifest_version == "v2":
-                row = _to_manifest_v2_row(row)
-            rows.append(row)
-        print(f"Loaded {name} rows: {len(adapter_rows)}")
 
     if not rows:
-        raise RuntimeError("No rows built. Provide at least one valid dataset root.")
+        raise RuntimeError("No rows built. Check adapter roots and input data availability.")
 
     save_jsonl(args.output, rows)
     print(f"Saved merged manifest to: {args.output}")
@@ -141,3 +180,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

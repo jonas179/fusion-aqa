@@ -1,6 +1,13 @@
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
+from fusionaqa.data.schema import (
+    build_action_uid,
+    merge_targets_from_row,
+    normalize_split,
+    sanitize_target_mask,
+)
+
 
 @dataclass
 class AQASample:
@@ -19,23 +26,23 @@ class AQASample:
     meta: Dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        self.split = normalize_split(self.split)
+
         if not self.dataset_id:
             self.dataset_id = self.dataset or "unknown"
+        if not self.dataset:
+            self.dataset = self.dataset_id
         if not self.action_uid:
-            self.action_uid = f"{self.dataset_id}:{int(self.action)}"
+            self.action_uid = build_action_uid(self.dataset_id, self.action)
 
-        if not self.targets:
-            self.targets = {
-                "score": float(self.score),
-                "quality_bin": int(self.quality_bin),
-                "violations": list(self.violations or []),
-            }
+        row = {
+            "targets": self.targets,
+            "score": self.score,
+            "quality_bin": self.quality_bin,
+            "violations": list(self.violations or []),
+        }
+        self.targets = merge_targets_from_row(row)
+        self.target_mask = sanitize_target_mask(self.target_mask, self.targets)
 
-        if not self.target_mask:
-            self.target_mask = {
-                "score": 1.0 if "score" in self.targets else 0.0,
-                "quality_bin": 1.0 if "quality_bin" in self.targets else 0.0,
-                "subgrade_bin": 1.0 if "subgrade_bin" in self.targets else 0.0,
-                "violations": 1.0 if "violations" in self.targets else 0.0,
-                "rank": 1.0 if "score" in self.targets else 0.0,
-            }
+        if not isinstance(self.meta, dict):
+            self.meta = {}

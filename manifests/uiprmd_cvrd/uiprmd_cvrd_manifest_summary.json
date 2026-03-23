@@ -1,0 +1,316 @@
+{
+  "input_manifest": "/mnt/disk1/ljp/fusion-aqa/manifest_v2_all_trainable_s2_norm_ts_vfix.jsonl",
+  "num_folds": 5,
+  "folds": {
+    "fold1": {
+      "test_fold": 1,
+      "val_fold": 2,
+      "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/uiprmd_cvrd/uiprmd_cvrd_fold1.jsonl",
+      "split_count": {
+        "test": 40,
+        "val": 40,
+        "train": 120
+      },
+      "split_label_count": {
+        "test": {
+          "1": 20,
+          "0": 20
+        },
+        "val": {
+          "1": 20,
+          "0": 20
+        },
+        "train": {
+          "1": 60,
+          "0": 60
+        }
+      },
+      "split_action_count": {
+        "test": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        },
+        "val": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        },
+        "train": {
+          "0": 12,
+          "1": 12,
+          "2": 12,
+          "3": 12,
+          "4": 12,
+          "5": 12,
+          "6": 12,
+          "7": 12,
+          "8": 12,
+          "9": 12
+        }
+      }
+    },
+    "fold2": {
+      "test_fold": 2,
+      "val_fold": 3,
+      "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/uiprmd_cvrd/uiprmd_cvrd_fold2.jsonl",
+      "split_count": {
+        "train": 120,
+        "test": 40,
+        "val": 40
+      },
+      "split_label_count": {
+        "train": {
+          "1": 60,
+          "0": 60
+        },
+        "test": {
+          "1": 20,
+          "0": 20
+        },
+        "val": {
+          "1": 20,
+          "0": 20
+        }
+      },
+      "split_action_count": {
+        "train": {
+          "0": 12,
+          "1": 12,
+          "2": 12,
+          "3": 12,
+          "4": 12,
+          "5": 12,
+          "6": 12,
+          "7": 12,
+          "8": 12,
+          "9": 12
+        },
+        "test": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        },
+        "val": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        }
+      }
+    },
+    "fold3": {
+      "test_fold": 3,
+      "val_fold": 4,
+      "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/uiprmd_cvrd/uiprmd_cvrd_fold3.jsonl",
+      "split_count": {
+        "train": 120,
+        "test": 40,
+        "val": 40
+      },
+      "split_label_count": {
+        "train": {
+          "1": 60,
+          "0": 60
+        },
+        "test": {
+          "1": 20,
+          "0": 20
+        },
+        "val": {
+          "1": 20,
+          "0": 20
+        }
+      },
+      "split_action_count": {
+        "train": {
+          "0": 12,
+          "1": 12,
+          "2": 12,
+          "3": 12,
+          "4": 12,
+          "5": 12,
+          "6": 12,
+          "7": 12,
+          "8": 12,
+          "9": 12
+        },
+        "test": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        },
+        "val": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        }
+      }
+    },
+    "fold4": {
+      "test_fold": 4,
+      "val_fold": 5,
+      "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/uiprmd_cvrd/uiprmd_cvrd_fold4.jsonl",
+      "split_count": {
+        "train": 120,
+        "test": 40,
+        "val": 40
+      },
+      "split_label_count": {
+        "train": {
+          "1": 60,
+          "0": 60
+        },
+        "test": {
+          "1": 20,
+          "0": 20
+        },
+        "val": {
+          "1": 20,
+          "0": 20
+        }
+      },
+      "split_action_count": {
+        "train": {
+          "0": 12,
+          "1": 12,
+          "2": 12,
+          "3": 12,
+          "4": 12,
+          "5": 12,
+          "6": 12,
+          "7": 12,
+          "8": 12,
+          "9": 12
+        },
+        "test": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        },
+        "val": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        }
+      }
+    },
+    "fold5": {
+      "test_fold": 5,
+      "val_fold": 1,
+      "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/uiprmd_cvrd/uiprmd_cvrd_fold5.jsonl",
+      "split_count": {
+        "val": 40,
+        "train": 120,
+        "test": 40
+      },
+      "split_label_count": {
+        "val": {
+          "1": 20,
+          "0": 20
+        },
+        "train": {
+          "1": 60,
+          "0": 60
+        },
+        "test": {
+          "1": 20,
+          "0": 20
+        }
+      },
+      "split_action_count": {
+        "val": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        },
+        "train": {
+          "0": 12,
+          "1": 12,
+          "2": 12,
+          "3": 12,
+          "4": 12,
+          "5": 12,
+          "6": 12,
+          "7": 12,
+          "8": 12,
+          "9": 12
+        },
+        "test": {
+          "0": 4,
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 4
+        }
+      }
+    }
+  }
+}

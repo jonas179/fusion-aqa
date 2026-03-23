@@ -1,0 +1,248 @@
+{
+  "rows": [
+    {
+      "summary_path": "runs/s2_core_slim_v3_norank_ts_vfix_suite/s2_core_acceptance_summary.json",
+      "name": "s2_core_slim_v3_norank_ts_vfix_suite",
+      "config": "configs/s2_core_slim_v3_norank.yaml",
+      "num_runs": 3,
+      "baseline_mae": 0.26084649562835693,
+      "regression": {
+        "mae": {
+          "mean": 0.2607288062572479,
+          "std": 0.0015372055349871516
+        },
+        "spearman": {
+          "mean": 0.023877397179603577,
+          "std": 0.06257219612598419
+        },
+        "pearson": {
+          "mean": 0.04174487665295601,
+          "std": 0.018882786855101585
+        },
+        "pred_std_ratio": {
+          "mean": 0.1287192404270172,
+          "std": 0.04566596820950508
+        }
+      },
+      "classification": {
+        "quality_acc": {
+          "mean": 0.1568627506494522,
+          "std": 0.04802921041846275
+        },
+        "quality_macro_f1": {
+          "mean": 0.1494830697774887,
+          "std": 0.0635073259472847
+        },
+        "violation_acc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "violation_f1": {
+          "mean": 0.4444441497325897,
+          "std": 0.31426945328712463
+        }
+      },
+      "by_dataset": {
+        "kimore": {
+          "mae": {
+            "mean": 0.16012787818908691,
+            "std": 0.007050747517496347
+          },
+          "spearman": {
+            "mean": 0.1321188062429428,
+            "std": 0.09344059973955154
+          },
+          "quality_acc": {
+            "mean": 0.3030303418636322,
+            "std": 0.15451575815677643
+          },
+          "violation_f1": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "uiprmd": {
+          "mae": {
+            "mean": 0.2883940637111664,
+            "std": 2.153621426259633e-05
+          },
+          "spearman": {
+            "mean": 0.009099860675632954,
+            "std": 0.11503300815820694
+          },
+          "quality_acc": {
+            "mean": 0.11666666716337204,
+            "std": 0.0235702283680439
+          },
+          "violation_f1": {
+            "mean": 0.4444441497325897,
+            "std": 0.31426945328712463
+          }
+        }
+      }
+    },
+    {
+      "summary_path": "runs/s2_core_template_candidate_c_suite/s2_core_acceptance_summary.json",
+      "name": "s2_core_template_candidate_c_suite",
+      "config": "configs/s2_core_template_candidate_c.yaml",
+      "num_runs": 3,
+      "baseline_mae": 0.26084649562835693,
+      "regression": {
+        "mae": {
+          "mean": 0.2637568414211273,
+          "std": 0.002936379052698612
+        },
+        "spearman": {
+          "mean": 0.0664735957980156,
+          "std": 0.01467195339500904
+        },
+        "pearson": {
+          "mean": 0.02629607915878296,
+          "std": 0.020190564915537834
+        },
+        "pred_std_ratio": {
+          "mean": 0.11532194167375565,
+          "std": 0.050404567271471024
+        }
+      },
+      "classification": {
+        "quality_acc": {
+          "mean": 0.1568627506494522,
+          "std": 0.04802921041846275
+        },
+        "quality_macro_f1": {
+          "mean": 0.1494830697774887,
+          "std": 0.0635073259472847
+        },
+        "violation_acc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "violation_f1": {
+          "mean": 0.31944409012794495,
+          "std": 0.24136292934417725
+        }
+      },
+      "by_dataset": {
+        "kimore": {
+          "mae": {
+            "mean": 0.16989129781723022,
+            "std": 0.0076728868298232555
+          },
+          "spearman": {
+            "mean": 0.09415362030267715,
+            "std": 0.03977474570274353
+          },
+          "quality_acc": {
+            "mean": 0.3030303418636322,
+            "std": 0.15451575815677643
+          },
+          "violation_f1": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "uiprmd": {
+          "mae": {
+            "mean": 0.2895698845386505,
+            "std": 0.001647304743528366
+          },
+          "spearman": {
+            "mean": 0.07295526564121246,
+            "std": 0.03608086332678795
+          },
+          "quality_acc": {
+            "mean": 0.11666666716337204,
+            "std": 0.0235702283680439
+          },
+          "violation_f1": {
+            "mean": 0.31944409012794495,
+            "std": 0.24136292934417725
+          }
+        }
+      }
+    },
+    {
+      "summary_path": "runs/s2_core_v5_kin_only_ts_vfix_suite/s2_core_acceptance_summary.json",
+      "name": "s2_core_v5_kin_only_ts_vfix_suite",
+      "config": "configs/s2_core_v5_kin_only_smoke.yaml",
+      "num_runs": 3,
+      "baseline_mae": 0.26084649562835693,
+      "regression": {
+        "mae": {
+          "mean": 0.26077499985694885,
+          "std": 0.0015088015934452415
+        },
+        "spearman": {
+          "mean": 0.028704164549708366,
+          "std": 0.06622081249952316
+        },
+        "pearson": {
+          "mean": 0.0413300096988678,
+          "std": 0.019431674852967262
+        },
+        "pred_std_ratio": {
+          "mean": 0.12675230205059052,
+          "std": 0.044881366193294525
+        }
+      },
+      "classification": {
+        "quality_acc": {
+          "mean": 0.1568627506494522,
+          "std": 0.04802921041846275
+        },
+        "quality_macro_f1": {
+          "mean": 0.1494830697774887,
+          "std": 0.0635073259472847
+        },
+        "violation_acc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "violation_f1": {
+          "mean": 0.4444441497325897,
+          "std": 0.31426945328712463
+        }
+      },
+      "by_dataset": {
+        "kimore": {
+          "mae": {
+            "mean": 0.1603505164384842,
+            "std": 0.006922948639839888
+          },
+          "spearman": {
+            "mean": 0.1321188062429428,
+            "std": 0.09344059973955154
+          },
+          "quality_acc": {
+            "mean": 0.3030303418636322,
+            "std": 0.15451575815677643
+          },
+          "violation_f1": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "uiprmd": {
+          "mae": {
+            "mean": 0.2883917987346649,
+            "std": 2.030432915489655e-05
+          },
+          "spearman": {
+            "mean": 0.014791185967624187,
+            "std": 0.12125146389007568
+          },
+          "quality_acc": {
+            "mean": 0.11666666716337204,
+            "std": 0.0235702283680439
+          },
+          "violation_f1": {
+            "mean": 0.4444441497325897,
+            "std": 0.31426945328712463
+          }
+        }
+      }
+    }
+  ],
+  "recommended_suite": "s2_core_v5_kin_only_ts_vfix_suite"
+}

@@ -1,0 +1,124 @@
+seed: 42
+device: cuda
+
+data:
+  sequence_length: 120
+  batch_size: 16
+  num_workers: 0
+  remap_action_by_action_uid: true
+  infer_action_violation_mask: true
+  use_weighted_sampler: true
+  weighted_sampler_power: 0.7
+  weighted_sampler_max_scale: 8.0
+  joints: 22
+  input_dim: 3
+  score_range: [0.0, 1.0]
+  num_quality_bins: 5
+  violation_classes:
+    - error_knees_inward
+    - error_knees_forward
+    - error_elbows
+    - error_knees
+  augment:
+    jitter_std: 0.003
+    temporal_crop_ratio: 0.95
+
+model:
+  encoder_type: graph_temporal
+  hidden_dim: 128
+  num_layers: 4
+  dropout: 0.1
+  prompt_tokens: 6
+  kinematic_prompt_dim: 8
+  prompt_heads: 4
+  num_actions: 8
+  num_subgrades: 21
+  use_variational_bottleneck: false
+  enable_prompt_fusion: false
+
+  enable_kinematic_stream: true
+  kinematic_only: false
+  kinematic_fusion_mode: gate
+  kinematic_stream_num_layers: 2
+  kinematic_stream_dropout: 0.1
+
+  score_head_type: direct
+  score_head_use_pooled: true
+  score_head_use_kinematic_aux: true
+  score_head_action_emb_dim: 8
+  score_head_linear_only: false
+  score_head_output_activation: sigmoid
+
+  violation_head_use_score_features: true
+  enable_action_violation_mask: true
+  action_violation_mask_logit_fill: -12.0
+
+  enable_daca: false
+  align_mode: none
+  align_injection_mode: residual
+  template_bank_path: ""
+  template_bank_neg_path: ""
+  align_alpha: 0.3
+  align_temperature: 0.2
+  align_gamma: 0.2
+  align_num_heads: 4
+  align_tau_init: 1.0
+
+  enable_internal_heads: false
+  phase_bins: 4
+  factor_dim: 8
+  use_dataset_heads: false
+  dataset_head_ids: []
+  dataset_head_out_dim: 1
+  internal_heads_dropout: 0.2
+
+optim:
+  lr: 5.0e-4
+  weight_decay: 1.0e-4
+  epochs: 12
+  grad_clip: 1.0
+  align_lr_scale: 0.3
+  lr_schedule: cosine
+  warmup_epochs: 2
+  min_lr_ratio: 0.2
+
+loss:
+  use_uncertainty_weighting: false
+  rank_margin: 0.05
+  rank_weight: 0.0
+  kl_weight: 0.0
+  coarse_weight: 0.0
+  subgrade_weight: 0.0
+  fine_weight: 0.0
+  coarse_fine_consistency_weight: 0.0
+  violation_weight: 1.0
+  auto_violation_pos_weight: true
+  violation_pos_weight_max: 4.0
+  phase_weight: 0.0
+  factor_weight: 0.0
+  dataset_residual_weight: 0.0
+  align_weight: 0.0
+  align_backbone_detach: false
+  gate_entropy_weight: 0.0
+  dataset_weights:
+    fitness_aqa: 1.0
+  align_loss_mode: quality_dual_template
+  align_margin: 0.25
+  align_neg_weight: 1.0
+  align_contrastive_margin: 0.15
+
+training:
+  supcon:
+    enabled: true
+    weight: 0.03
+    temperature: 0.07
+    positive_mode: shared_any
+    apply_in_eval: true
+
+eval:
+  save_best_by: violation_f1
+  min_violation_f1_for_best: 0.05
+
+serving:
+  stable_thresholds: [0.50, 0.50, 0.50, 0.50]
+  detect_thresholds: [0.13, 0.32, 0.15, 0.30]

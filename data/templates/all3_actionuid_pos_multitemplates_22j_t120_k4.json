@@ -1,0 +1,169 @@
+{
+  "manifest": "/mnt/disk1/ljp/fusion-aqa/manifests/p0_freeze/all3_uiprmd_kimore_fitness22_v2_20260314.jsonl",
+  "num_actions": 17,
+  "sequence_length": 120,
+  "num_templates": 4,
+  "candidate_pool_max": 64,
+  "joints": 22,
+  "input_dim": 3,
+  "template_role": "positive",
+  "score_quantile": 0.75,
+  "score_quantile_low": 0.25,
+  "action_uid_map": {
+    "0": "fitness_aqa:0",
+    "1": "fitness_aqa:1",
+    "2": "kimore:es1",
+    "3": "kimore:es2",
+    "4": "kimore:es3",
+    "5": "kimore:es4",
+    "6": "kimore:es5",
+    "7": "uiprmd:0",
+    "8": "uiprmd:1",
+    "9": "uiprmd:2",
+    "10": "uiprmd:3",
+    "11": "uiprmd:4",
+    "12": "uiprmd:5",
+    "13": "uiprmd:6",
+    "14": "uiprmd:7",
+    "15": "uiprmd:8",
+    "16": "uiprmd:9"
+  },
+  "actions": {
+    "0": {
+      "train_samples": 1224,
+      "candidate_samples": 429,
+      "selected_templates": 4,
+      "score_threshold": 0.8500000238418579,
+      "score_threshold_low": 0.3499999940395355,
+      "fallback": ""
+    },
+    "1": {
+      "train_samples": 1654,
+      "candidate_samples": 811,
+      "selected_templates": 4,
+      "score_threshold": 0.8500000238418579,
+      "score_threshold_low": 0.3499999940395355,
+      "fallback": ""
+    },
+    "2": {
+      "train_samples": 27,
+      "candidate_samples": 10,
+      "selected_templates": 4,
+      "score_threshold": 1.0,
+      "score_threshold_low": 0.653426319360733,
+      "fallback": ""
+    },
+    "3": {
+      "train_samples": 24,
+      "candidate_samples": 8,
+      "selected_templates": 4,
+      "score_threshold": 0.8483333438634872,
+      "score_threshold_low": 0.36500000953674316,
+      "fallback": ""
+    },
+    "4": {
+      "train_samples": 28,
+      "candidate_samples": 10,
+      "selected_templates": 4,
+      "score_threshold": 0.8933333158493042,
+      "score_threshold_low": 0.6600000262260437,
+      "fallback": ""
+    },
+    "5": {
+      "train_samples": 30,
+      "candidate_samples": 8,
+      "selected_templates": 4,
+      "score_threshold": 0.800000011920929,
+      "score_threshold_low": 0.5199999809265137,
+      "fallback": ""
+    },
+    "6": {
+      "train_samples": 26,
+      "candidate_samples": 9,
+      "selected_templates": 4,
+      "score_threshold": 0.9099999964237213,
+      "score_threshold_low": 0.676666647195816,
+      "fallback": ""
+    },
+    "7": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.979236826300621,
+      "score_threshold_low": 0.34161798655986786,
+      "fallback": ""
+    },
+    "8": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9667503088712692,
+      "score_threshold_low": 0.472784124314785,
+      "fallback": ""
+    },
+    "9": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9129153192043304,
+      "score_threshold_low": 0.49567194283008575,
+      "fallback": ""
+    },
+    "10": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9535806179046631,
+      "score_threshold_low": 0.47627826035022736,
+      "fallback": ""
+    },
+    "11": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9841344654560089,
+      "score_threshold_low": 0.4156965911388397,
+      "fallback": ""
+    },
+    "12": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9679664224386215,
+      "score_threshold_low": 0.4196295216679573,
+      "fallback": ""
+    },
+    "13": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9169950038194656,
+      "score_threshold_low": 0.29268310964107513,
+      "fallback": ""
+    },
+    "14": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.876970112323761,
+      "score_threshold_low": 0.4138866290450096,
+      "fallback": ""
+    },
+    "15": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9819061160087585,
+      "score_threshold_low": 0.49445243179798126,
+      "fallback": ""
+    },
+    "16": {
+      "train_samples": 12,
+      "candidate_samples": 6,
+      "selected_templates": 4,
+      "score_threshold": 0.9368340969085693,
+      "score_threshold_low": 0.3379639610648155,
+      "fallback": ""
+    }
+  }
+}

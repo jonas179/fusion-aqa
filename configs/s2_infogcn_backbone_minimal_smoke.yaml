@@ -1,0 +1,82 @@
+seed: 42
+device: cuda
+
+data:
+  sequence_length: 120
+  batch_size: 16
+  num_workers: 0
+  remap_action_by_action_uid: true
+  joints: 22
+  input_dim: 3
+  score_range: [0.0, 1.0]
+  num_quality_bins: 5
+  violation_classes:
+    - generic_incorrect
+  augment:
+    jitter_std: 0.0
+    temporal_crop_ratio: 1.0
+
+model:
+  # Backbone switch: use InfoGCN minimal as the trunk.
+  encoder_type: infogcn
+  infogcn_num_heads: 3
+  infogcn_k_hop: 1
+  infogcn_noise_ratio: 0.0
+
+  # Keep only the minimal path: backbone -> direct head.
+  enable_prompt_fusion: false
+  hidden_dim: 128
+  num_layers: 4
+  dropout: 0.1
+  prompt_tokens: 6
+  kinematic_prompt_dim: 8
+  prompt_heads: 4
+  num_actions: 10
+  num_subgrades: 21
+  use_variational_bottleneck: false
+
+  score_head_type: direct
+  score_head_use_pooled: true
+  score_head_use_kinematic_aux: false
+  score_head_action_emb_dim: 0
+  score_head_linear_only: false
+  score_head_output_activation: sigmoid
+
+  violation_head_use_score_features: false
+  enable_internal_heads: false
+  phase_bins: 4
+  factor_dim: 8
+  use_dataset_heads: false
+  dataset_head_ids: []
+  dataset_head_out_dim: 1
+  internal_heads_dropout: 0.2
+
+optim:
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs: 2
+  grad_clip: 1.0
+
+loss:
+  use_uncertainty_weighting: false
+  rank_margin: 0.05
+  rank_weight: 0.0
+  kl_weight: 0.0
+  coarse_weight: 0.2
+  subgrade_weight: 0.0
+  fine_weight: 1.0
+  coarse_fine_consistency_weight: 0.0
+  violation_weight: 0.0
+  phase_weight: 0.0
+  factor_weight: 0.0
+  dataset_residual_weight: 0.0
+  dataset_weights:
+    uiprmd: 1.0
+    kimore: 1.0
+
+eval:
+  save_best_by: composite
+  composite_weights:
+    spearman: 0.5
+    pearson: 0.1
+    mae: -1.0
